@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Our Programs</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Explore our comprehensive range of academic programs</p>
+        </div>
+    </section>
+
+    <section class="courses-section section-padding">
+        <div class="container">
+            <!-- Search and Filter -->
+            <div class="courses-filter" data-aos="fade-up">
+                <div class="search-bar-large">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="courseSearch" class="form-control" placeholder="Search programs by name or keyword...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Programs</button>
+                    <button class="filter-btn" data-filter="undergraduate">Undergraduate</button>
+                    <button class="filter-btn" data-filter="graduate">Graduate</button>
+                    <button class="filter-btn" data-filter="doctoral">Doctoral</button>
+                </div>
+            </div>
+            
+            <!-- Courses Grid -->
+            <div class="courses-grid-full" id="coursesGrid" data-aos="fade-up">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="library.html">Library</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@globaltech.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // Extended courses data
+        const allCourses = [
+            ...window.programsData || [],
+            { id: 7, title: 'Artificial Intelligence', degree: 'Master of Science', duration: '2 Years', icon: 'fa-robot', description: 'Advanced AI, deep learning, and neural networks', seats: 45, level: 'graduate' },
+            { id: 8, title: 'Cybersecurity', degree: 'Bachelor of Science', duration: '4 Years', icon: 'fa-shield-halved', description: 'Network security, cryptography, and ethical hacking', seats: 60, level: 'undergraduate' },
+            { id: 9, title: 'Environmental Science', degree: 'Bachelor of Science', duration: '4 Years', icon: 'fa-leaf', description: 'Climate change, sustainability, and conservation', seats: 55, level: 'undergraduate' },
+            { id: 10, title: 'Psychology', degree: 'Doctor of Philosophy', duration: '5 Years', icon: 'fa-brain', description: 'Clinical psychology and cognitive neuroscience', seats: 30, level: 'doctoral' },
+            { id: 11, title: 'Finance', degree: 'Master of Finance', duration: '2 Years', icon: 'fa-chart-pie', description: 'Investment banking, risk management, and fintech', seats: 50, level: 'graduate' },
+            { id: 12, title: 'Digital Marketing', degree: 'Bachelor of Business', duration: '3 Years', icon: 'fa-bullhorn', description: 'SEO, social media, and content strategy', seats: 70, level: 'undergraduate' }
+        ];
+        
+        function renderCourses(filter = 'all', search = '') {
+            const grid = document.getElementById('coursesGrid');
+            if (!grid) return;
+            
+            let courses = allCourses;
+            
+            if (filter !== 'all') {
+                courses = courses.filter(c => c.level === filter);
+            }
+            
+            if (search) {
+                courses = courses.filter(c => 
+                    c.title.toLowerCase().includes(search) ||
+                    c.description.toLowerCase().includes(search)
+                );
+            }
+            
+            grid.innerHTML = courses.map(course => `
+                <div class="course-card-full glass-card" data-search="${course.title} ${course.description}">
+                    <div class="course-icon-large">
+                        <i class="fas ${course.icon}"></i>
+                    </div>
+                    <div class="course-info-full">
+                        <h3>${course.title}</h3>
+                        <p class="course-degree">${course.degree}</p>
+                        <p class="course-duration"><i class="far fa-clock"></i> ${course.duration}</p>
+                        <p class="course-desc">${course.description}</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-users"></i> ${course.seats} Seats</span>
+                            <span class="course-level">${course.level || 'undergraduate'}</span>
+                        </div>
+                        <a href="admissions.html" class="btn btn-primary btn-sm">Apply Now</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Search functionality
+        document.getElementById('courseSearch').addEventListener('input', function(e) {
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            renderCourses(activeFilter, e.target.value.toLowerCase());
+        });
+        
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const search = document.getElementById('courseSearch').value.toLowerCase();
+                renderCourses(this.getAttribute('data-filter'), search);
+            });
+        });
+        
+        // Initial render
+        renderCourses();
+    </script>
+    
+    <style>
+        .courses-filter {
+            margin-bottom: 2rem;
+        }
+        .search-bar-large {
+            display: flex;
+            align-items: center;
+            background: var(--bg-primary);
+            border: 2px solid var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .search-bar-large i {
+            color: var(--text-light);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        .search-bar-large input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .courses-grid-full {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .course-card-full {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            align-items: flex-start;
+        }
+        .course-icon-large {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .course-degree {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .course-duration {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .course-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .course-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .course-level {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: capitalize;
+        }
+        @media (max-width: 768px) {
+            .course-card-full {
+                flex-direction: column;
+                text-align: center;
+            }
+            .course-icon-large {
+                margin: 0 auto;
+            }
+            .course-meta {
+                justify-content: center;
+            }
+        }
+    </style>
+</body>
+</html>

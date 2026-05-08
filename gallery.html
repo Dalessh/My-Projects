@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Campus Gallery</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Explore life at GlobalTech University</p>
+        </div>
+    </section>
+
+    <section class="gallery-section section-padding">
+        <div class="container">
+            <!-- Gallery Filters -->
+            <div class="gallery-filters" data-aos="fade-up">
+                <button class="gallery-filter-btn active" data-filter="all">All Photos</button>
+                <button class="gallery-filter-btn" data-filter="campus">Campus</button>
+                <button class="gallery-filter-btn" data-filter="labs">Labs & Facilities</button>
+                <button class="gallery-filter-btn" data-filter="events">Events</button>
+                <button class="gallery-filter-btn" data-filter="sports">Sports</button>
+                <button class="gallery-filter-btn" data-filter="student-life">Student Life</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid mt-4" id="galleryGrid" data-aos="fade-up">
+                <!-- Populated by JavaScript -->
+            </div>
+            
+            <!-- Lightbox Modal -->
+            <div class="lightbox" id="lightbox" style="display:none;">
+                <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+                <img class="lightbox-image" id="lightboxImage" src="" alt="Lightbox">
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // Gallery data
+        const galleryImages = [
+            { id: 1, src: 'https://via.placeholder.com/400x300/1a237e/ffffff?text=Main+Campus', title: 'Main Campus Building', category: 'campus' },
+            { id: 2, src: 'https://via.placeholder.com/400x300/00c853/ffffff?text=Library', title: 'University Library', category: 'campus' },
+            { id: 3, src: 'https://via.placeholder.com/400x300/283593/ffffff?text=Computer+Lab', title: 'Computer Science Lab', category: 'labs' },
+            { id: 4, src: 'https://via.placeholder.com/400x300/ff6d00/ffffff?text=Research+Lab', title: 'Advanced Research Laboratory', category: 'labs' },
+            { id: 5, src: 'https://via.placeholder.com/400x300/e53935/ffffff?text=Graduation+Day', title: 'Graduation Ceremony 2024', category: 'events' },
+            { id: 6, src: 'https://via.placeholder.com/400x300/6a1b9a/ffffff?text=Tech+Summit', title: 'Annual Tech Summit', category: 'events' },
+            { id: 7, src: 'https://via.placeholder.com/400x300/009688/ffffff?text=Basketball+Court', title: 'Basketball Tournament', category: 'sports' },
+            { id: 8, src: 'https://via.placeholder.com/400x300/1565c0/ffffff?text=Swimming+Pool', title: 'Olympic Swimming Pool', category: 'sports' },
+            { id: 9, src: 'https://via.placeholder.com/400x300/4a148c/ffffff?text=Student+Lounge', title: 'Student Lounge Area', category: 'student-life' },
+            { id: 10, src: 'https://via.placeholder.com/400x300/c62828/ffffff?text=Dormitory', title: 'Student Housing', category: 'student-life' },
+            { id: 11, src: 'https://via.placeholder.com/400x300/00695c/ffffff?text=Auditorium', title: 'Main Auditorium', category: 'campus' },
+            { id: 12, src: 'https://via.placeholder.com/400x300/bf360c/ffffff?text=Engineering+Lab', title: 'Engineering Workshop', category: 'labs' }
+        ];
+        
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            
+            let images = galleryImages;
+            if (filter !== 'all') {
+                images = galleryImages.filter(img => img.category === filter);
+            }
+            
+            grid.innerHTML = images.map(img => `
+                <div class="gallery-item" data-category="${img.category}" onclick="openLightbox('${img.src}', '${img.title}')">
+                    <img src="${img.src}" alt="${img.title}">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>${img.title}</h4>
+                            <span>${img.category}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function openLightbox(src, title) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightboxImage').src = src;
+            document.getElementById('lightboxCaption').textContent = title;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+        
+        document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderGallery(this.getAttribute('data-filter'));
+            });
+        });
+        
+        renderGallery();
+    </script>
+    
+    <style>
+        .gallery-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .gallery-filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .gallery-filter-btn.active,
+        .gallery-filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            height: 250px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-info {
+            color: white;
+        }
+        .gallery-info h4 {
+            margin-bottom: 0.3rem;
+        }
+        .gallery-info span {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .lightbox-image {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: var(--radius-md);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+        .lightbox-caption {
+            color: white;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</body>
+</html>

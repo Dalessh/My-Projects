@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link active">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Academic Departments</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Explore our world-class faculties and departments</p>
+        </div>
+    </section>
+
+    <section class="departments-section section-padding">
+        <div class="container">
+            <div class="search-bar" data-aos="fade-up">
+                <input type="text" id="deptSearch" class="form-control" placeholder="Search departments by name or description...">
+            </div>
+            
+            <div class="departments-container" id="departmentsContainer" data-aos="fade-up">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures, and building leaders for a better tomorrow.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="library.html">Library</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive, Tech City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@globaltech.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // University departments data
+        const universityDepartments = [
+            {
+                id: 1,
+                name: 'Faculty of Engineering & Technology',
+                icon: 'fa-microchip',
+                description: 'Cutting-edge programs in Computer Science, AI, Robotics, and Software Engineering with state-of-the-art labs and industry partnerships.',
+                programs: 18,
+                faculty: 85,
+                students: 3200,
+                researchGrants: '$12M',
+                color: '#1a237e'
+            },
+            {
+                id: 2,
+                name: 'School of Business & Economics',
+                icon: 'fa-chart-line',
+                description: 'AACSB-accredited business programs including MBA, Finance, Marketing, and Entrepreneurship with global internship opportunities.',
+                programs: 15,
+                faculty: 65,
+                students: 2800,
+                researchGrants: '$8M',
+                color: '#00c853'
+            },
+            {
+                id: 3,
+                name: 'College of Medicine & Health Sciences',
+                icon: 'fa-heartbeat',
+                description: 'Leading medical education with teaching hospital, research centers, and community health programs.',
+                programs: 12,
+                faculty: 120,
+                students: 1800,
+                researchGrants: '$25M',
+                color: '#e53935'
+            },
+            {
+                id: 4,
+                name: 'Faculty of Arts & Humanities',
+                icon: 'fa-palette',
+                description: 'Comprehensive programs in Literature, History, Philosophy, Fine Arts, and Performing Arts with cultural exchange programs.',
+                programs: 22,
+                faculty: 55,
+                students: 2400,
+                researchGrants: '$4M',
+                color: '#6a1b9a'
+            },
+            {
+                id: 5,
+                name: 'School of Natural Sciences',
+                icon: 'fa-flask',
+                description: 'Research-intensive programs in Physics, Chemistry, Biology, and Environmental Science with modern laboratories.',
+                programs: 16,
+                faculty: 70,
+                students: 2100,
+                researchGrants: '$15M',
+                color: '#ff6d00'
+            },
+            {
+                id: 6,
+                name: 'Faculty of Law & Governance',
+                icon: 'fa-gavel',
+                description: 'Prestigious law programs with moot court, legal clinics, and international law specializations.',
+                programs: 8,
+                faculty: 40,
+                students: 1500,
+                researchGrants: '$3M',
+                color: '#283593'
+            },
+            {
+                id: 7,
+                name: 'School of Architecture & Design',
+                icon: 'fa-building',
+                description: 'Innovative programs in Architecture, Urban Planning, Interior Design, and Sustainable Development.',
+                programs: 10,
+                faculty: 35,
+                students: 1200,
+                researchGrants: '$5M',
+                color: '#009688'
+            },
+            {
+                id: 8,
+                name: 'Institute of Data Science',
+                icon: 'fa-database',
+                description: 'Advanced programs in Data Analytics, Big Data, Machine Learning, and Artificial Intelligence applications.',
+                programs: 8,
+                faculty: 45,
+                students: 900,
+                researchGrants: '$10M',
+                color: '#1565c0'
+            }
+        ];
+        
+        function renderDepartments(filter = '') {
+            const container = document.getElementById('departmentsContainer');
+            if (!container) return;
+            
+            let departments = universityDepartments;
+            
+            if (filter) {
+                departments = departments.filter(d => 
+                    d.name.toLowerCase().includes(filter) ||
+                    d.description.toLowerCase().includes(filter)
+                );
+            }
+            
+            container.innerHTML = departments.map((dept, index) => `
+                <div class="department-detail-card glass-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <div class="dept-header" style="background: linear-gradient(135deg, ${dept.color}, ${dept.color}dd);">
+                        <div class="dept-icon-circle">
+                            <i class="fas ${dept.icon}"></i>
+                        </div>
+                        <h3>${dept.name}</h3>
+                    </div>
+                    <div class="dept-body">
+                        <p class="dept-description">${dept.description}</p>
+                        <div class="dept-statistics">
+                            <div class="dept-stat-item">
+                                <i class="fas fa-book-open"></i>
+                                <span>${dept.programs} Programs</span>
+                            </div>
+                            <div class="dept-stat-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>${dept.faculty} Faculty</span>
+                            </div>
+                            <div class="dept-stat-item">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>${dept.students.toLocaleString()} Students</span>
+                            </div>
+                            <div class="dept-stat-item">
+                                <i class="fas fa-microscope"></i>
+                                <span>${dept.researchGrants} Research</span>
+                            </div>
+                        </div>
+                        <div class="dept-actions">
+                            <a href="courses.html" class="btn btn-sm btn-outline">View Programs</a>
+                            <a href="admissions.html" class="btn btn-sm btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        document.getElementById('deptSearch').addEventListener('input', function(e) {
+            renderDepartments(e.target.value.toLowerCase());
+        });
+        
+        renderDepartments();
+    </script>
+    
+    <style>
+        .departments-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .department-detail-card {
+            overflow: hidden;
+            padding: 0;
+        }
+        .dept-header {
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        .dept-icon-circle {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+        .dept-body {
+            padding: 1.5rem;
+        }
+        .dept-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .dept-statistics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .dept-stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+        }
+        .dept-stat-item i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+        .dept-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--bg-tertiary);
+        }
+        @media (max-width: 768px) {
+            .departments-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

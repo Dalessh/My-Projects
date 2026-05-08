@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Frequently Asked Questions</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Find answers to common questions about GlobalTech University</p>
+        </div>
+    </section>
+
+    <section class="faq-section section-padding">
+        <div class="container">
+            <!-- FAQ Categories -->
+            <div class="faq-categories" data-aos="fade-up">
+                <button class="faq-cat-btn active" data-category="all">All</button>
+                <button class="faq-cat-btn" data-category="admissions">Admissions</button>
+                <button class="faq-cat-btn" data-category="academics">Academics</button>
+                <button class="faq-cat-btn" data-category="financial">Financial Aid</button>
+                <button class="faq-cat-btn" data-category="campus">Campus Life</button>
+            </div>
+            
+            <!-- FAQ Accordion -->
+            <div class="faq-accordion mt-4" data-aos="fade-up" id="faqAccordion">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // FAQ Data
+        const faqData = [
+            {
+                id: 1,
+                category: 'admissions',
+                question: 'How do I apply for admission?',
+                answer: 'You can apply online through our admissions portal at admissions.html. Complete the application form, submit required documents including transcripts, test scores, and personal statement. The application fee is $75 for domestic and $100 for international students.'
+            },
+            {
+                id: 2,
+                category: 'admissions',
+                question: 'What are the admission requirements?',
+                answer: 'Undergraduate requirements include a high school diploma with minimum 3.0 GPA, SAT score of 1200+ or ACT 25+, personal statement, and 2 letters of recommendation. International students must demonstrate English proficiency with IELTS 6.5+ or TOEFL 90+.'
+            },
+            {
+                id: 3,
+                category: 'admissions',
+                question: 'When is the application deadline?',
+                answer: 'Fall Semester: Early Decision - November 1, Regular Decision - January 15. Spring Semester: October 15. We recommend applying early for scholarship consideration.'
+            },
+            {
+                id: 4,
+                category: 'academics',
+                question: 'How many programs does GlobalTech offer?',
+                answer: 'GlobalTech University offers over 150 programs across 8 faculties including Engineering, Business, Medicine, Arts, Sciences, Law, Architecture, and Data Science. Visit our courses page for the complete list.'
+            },
+            {
+                id: 5,
+                category: 'academics',
+                question: 'What is the student-to-faculty ratio?',
+                answer: 'Our student-to-faculty ratio is 15:1, ensuring personalized attention and mentorship opportunities. Our faculty includes renowned researchers and industry experts.'
+            },
+            {
+                id: 6,
+                category: 'financial',
+                question: 'What scholarships are available?',
+                answer: 'We offer merit-based scholarships covering up to 100% tuition, need-based financial aid, athletic scholarships, research assistantships, and international student scholarships. Over 70% of our students receive some form of financial assistance.'
+            },
+            {
+                id: 7,
+                category: 'financial',
+                question: 'How much is the tuition fee?',
+                answer: 'Annual tuition for undergraduate programs is approximately $35,000 for domestic students and $45,000 for international students. This varies by program. Visit our fees page for detailed breakdown.'
+            },
+            {
+                id: 8,
+                category: 'campus',
+                question: 'Is on-campus housing available?',
+                answer: 'Yes, we offer modern residence halls, apartment-style living, and learning communities. Housing options range from shared rooms to private apartments. Apply early as spaces fill quickly.'
+            },
+            {
+                id: 9,
+                category: 'campus',
+                question: 'What student organizations are available?',
+                answer: 'GlobalTech has over 200 student organizations including academic clubs, cultural associations, sports teams, volunteer groups, and professional societies. There\'s something for everyone!'
+            }
+        ];
+        
+        function renderFAQ(category = 'all') {
+            const accordion = document.getElementById('faqAccordion');
+            if (!accordion) return;
+            
+            let items = faqData;
+            if (category !== 'all') {
+                items = faqData.filter(f => f.category === category);
+            }
+            
+            accordion.innerHTML = items.map(faq => `
+                <div class="accordion-item" data-category="${faq.category}">
+                    <div class="accordion-header">
+                        <span>${faq.question}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>${faq.answer}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Re-initialize accordion functionality
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const isActive = item.classList.contains('active');
+                    
+                    document.querySelectorAll('.accordion-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        }
+        
+        // Category filter
+        document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderFAQ(this.getAttribute('data-category'));
+            });
+        });
+        
+        renderFAQ();
+    </script>
+    
+    <style>
+        .faq-categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .faq-cat-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .faq-cat-btn.active,
+        .faq-cat-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .accordion-item {
+            border: 1px solid var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .accordion-header {
+            padding: 1.2rem 1.5rem;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .accordion-header:hover {
+            background: var(--bg-tertiary);
+        }
+        .accordion-header i {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+        .accordion-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link active">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Admissions</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Start your journey to excellence at GlobalTech University</p>
+        </div>
+    </section>
+
+    <section class="admissions-content section-padding">
+        <div class="container">
+            <!-- Admission Steps -->
+            <div class="admission-steps" data-aos="fade-up">
+                <h2 class="text-center mb-4">Admission Process</h2>
+                <div class="steps-grid">
+                    <div class="step-card glass-card">
+                        <div class="step-number">01</div>
+                        <h3>Choose Program</h3>
+                        <p>Explore our 150+ programs and find the perfect fit for your career goals.</p>
+                    </div>
+                    <div class="step-card glass-card">
+                        <div class="step-number">02</div>
+                        <h3>Apply Online</h3>
+                        <p>Complete the online application form with your academic records and documents.</p>
+                    </div>
+                    <div class="step-card glass-card">
+                        <div class="step-number">03</div>
+                        <h3>Submit Documents</h3>
+                        <p>Upload transcripts, test scores, recommendation letters, and personal statement.</p>
+                    </div>
+                    <div class="step-card glass-card">
+                        <div class="step-number">04</div>
+                        <h3>Interview</h3>
+                        <p>Selected candidates will be invited for an interview with faculty members.</p>
+                    </div>
+                    <div class="step-card glass-card">
+                        <div class="step-number">05</div>
+                        <h3>Acceptance</h3>
+                        <p>Receive your admission decision and secure your place by paying the deposit.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Requirements -->
+            <div class="requirements mt-4" data-aos="fade-up">
+                <h2 class="text-center mb-4">Admission Requirements</h2>
+                <div class="requirements-grid">
+                    <div class="req-card glass-card">
+                        <h3><i class="fas fa-file-alt"></i> Undergraduate</h3>
+                        <ul>
+                            <li>High school diploma or equivalent</li>
+                            <li>Minimum GPA of 3.0</li>
+                            <li>SAT: 1200+ or ACT: 25+</li>
+                            <li>Personal statement (500 words)</li>
+                            <li>2 letters of recommendation</li>
+                            <li>English proficiency (IELTS 6.5+)</li>
+                        </ul>
+                    </div>
+                    <div class="req-card glass-card">
+                        <h3><i class="fas fa-file-alt"></i> Graduate</h3>
+                        <ul>
+                            <li>Bachelor's degree from accredited institution</li>
+                            <li>Minimum GPA of 3.3</li>
+                            <li>GRE: 310+ or GMAT: 650+</li>
+                            <li>Research proposal (PhD applicants)</li>
+                            <li>3 letters of recommendation</li>
+                            <li>English proficiency (IELTS 7.0+)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Application Form -->
+            <div class="application-form mt-4" data-aos="fade-up">
+                <div class="glass-card">
+                    <h2 class="text-center mb-4">Start Your Application</h2>
+                    <form id="applicationForm">
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Middle Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone *</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>Program Level *</label>
+                                <select class="form-control" required>
+                                    <option value="">Select Level</option>
+                                    <option>Undergraduate</option>
+                                    <option>Graduate (Master's)</option>
+                                    <option>Doctoral (PhD)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Program of Interest *</label>
+                                <select class="form-control" required>
+                                    <option value="">Select Program</option>
+                                    <option>Computer Science</option>
+                                    <option>Business Administration</option>
+                                    <option>Engineering</option>
+                                    <option>Medicine</option>
+                                    <option>Data Science</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Personal Statement</label>
+                            <textarea class="form-control" rows="4" placeholder="Tell us why you want to join GlobalTech University..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-paper-plane"></i> Submit Application
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Download Prospectus -->
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a href="#" class="btn btn-outline btn-lg" id="downloadProspectus">
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="library.html">Library</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@globaltech.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Application submitted successfully! We will review and get back to you.', 'success');
+            this.reset();
+        });
+        
+        document.getElementById('downloadProspectus').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Prospectus download started!', 'success');
+        });
+    </script>
+    
+    <style>
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .req-card {
+            padding: 2rem;
+        }
+        .req-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        .req-card ul {
+            list-style: none;
+        }
+        .req-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+        .req-card ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        .application-form .glass-card {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .form-row-3,
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

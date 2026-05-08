@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalTech University - World-Class Education for Global Leaders</title>
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js CDN (loaded conditionally) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        More <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down" data-aos-duration="1000">
+                <i class="fas fa-award"></i>
+                <span>Top 50 Global University</span>
+            </div>
+            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                Shaping Tomorrow's <span class="gradient-text">Leaders</span> Today
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                Experience world-class education with cutting-edge research, innovative teaching methods, 
+                and a global community of scholars dedicated to making a difference.
+            </p>
+            <div class="hero-cta" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                <a href="admissions.html" class="btn btn-primary btn-lg">
+                    Apply Now <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="about.html" class="btn btn-outline btn-lg">
+                    Explore Programs <i class="fas fa-compass"></i>
+                </a>
+            </div>
+            
+            <!-- Animated Statistics -->
+            <div class="hero-stats" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50000">0</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="2000">0</div>
+                    <div class="stat-label">Faculty</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="150">0</div>
+                    <div class="stat-label">Programs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="95">0</div>
+                    <div class="stat-label">% Employment Rate</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Background Shapes -->
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section-padding" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Why Choose GlobalTech?</h2>
+                <p>Discover what makes us one of the world's leading institutions</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Research Excellence</h3>
+                    <p>Cutting-edge research facilities and partnerships with leading global institutions</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Global Community</h3>
+                    <p>Students from over 100 countries creating a diverse and inclusive learning environment</p>
+                    <a href="#" class="feature-link">Discover Diversity <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Innovation Hub</h3>
+                    <p>State-of-the-art technology labs and innovation centers for hands-on learning</p>
+                    <a href="#" class="feature-link">Explore Labs <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Career Success</h3>
+                    <p>95% graduate employment rate with top companies worldwide</p>
+                    <a href="#" class="feature-link">View Careers <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs section-padding bg-light" id="programs">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Featured Programs</h2>
+                <p>Explore our most sought-after degree programs</p>
+            </div>
+            
+            <div class="programs-grid" id="programsContainer">
+                <!-- Populated by JavaScript -->
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="courses.html" class="btn btn-primary">View All Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Announcements Section -->
+    <section class="news section-padding" id="news">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Latest News & Announcements</h2>
+                <p>Stay updated with what's happening at GlobalTech</p>
+            </div>
+            
+            <div class="news-grid">
+                <article class="news-card glass-card" data-aos="fade-right" data-aos-delay="100">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250" alt="Research Grant">
+                        <div class="news-date">
+                            <span class="news-day">15</span>
+                            <span class="news-month">Mar</span>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-category">Research</div>
+                        <h3>GlobalTech Receives $50M Research Grant</h3>
+                        <p>Major funding boost for artificial intelligence and renewable energy research...</p>
+                        <a href="announcements.html" class="btn btn-sm btn-outline">Read More</a>
+                    </div>
+                </article>
+                
+                <article class="news-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250" alt="Campus Event">
+                        <div class="news-date">
+                            <span class="news-day">10</span>
+                            <span class="news-month">Mar</span>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-category">Events</div>
+                        <h3>International Tech Summit 2024</h3>
+                        <p>Join industry leaders and innovators at our annual technology summit...</p>
+                        <a href="events.html" class="btn btn-sm btn-outline">Register Now</a>
+                    </div>
+                </article>
+                
+                <article class="news-card glass-card" data-aos="fade-left" data-aos-delay="300">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250" alt="Student Achievement">
+                        <div class="news-date">
+                            <span class="news-day">05</span>
+                            <span class="news-month">Mar</span>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-category">Achievement</div>
+                        <h3>Students Win International Competition</h3>
+                        <p>Our engineering team takes first place at the Global Innovation Challenge...</p>
+                        <a href="announcements.html" class="btn btn-sm btn-outline">Read More</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section-padding bg-dark" id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="text-white">What Our Students Say</h2>
+                <p class="text-gray">Hear from our alumni about their GlobalTech experience</p>
+            </div>
+            
+            <div class="testimonials-slider" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-quote">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "GlobalTech provided me with the skills and network that launched my career at Google. 
+                        The professors are world-class and the campus life is incredible."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50x50" alt="Student">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <span>Computer Science '23, Software Engineer at Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter section-padding" id="newsletter">
+        <div class="container">
+            <div class="newsletter-wrapper glass-card" data-aos="zoom-in">
+                <div class="newsletter-content">
+                    <h2>Subscribe to Our Newsletter</h2>
+                    <p>Get the latest updates, news, and events delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Enter your email" required>
+                            <button type="submit" class="btn btn-primary">
+                                Subscribe <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures, and building leaders for a better tomorrow.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="library.html">Library</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#">Career Services</a></li>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive, Tech City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@globaltech.edu</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

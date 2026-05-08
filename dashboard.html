@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-theme="light">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>GlobalTech</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">MAIN</div>
+                <a href="dashboard.html" class="sidebar-link active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="students.html" class="sidebar-link">
+                    <i class="fas fa-user-graduate"></i> Students
+                </a>
+                <a href="lecturers.html" class="sidebar-link">
+                    <i class="fas fa-chalkboard-teacher"></i> Lecturers
+                </a>
+                <a href="timetable.html" class="sidebar-link">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                
+                <div class="sidebar-section">ACADEMICS</div>
+                <a href="results.html" class="sidebar-link">
+                    <i class="fas fa-chart-bar"></i> Results
+                </a>
+                <a href="fees.html" class="sidebar-link">
+                    <i class="fas fa-dollar-sign"></i> Fees
+                </a>
+                <a href="library.html" class="sidebar-link">
+                    <i class="fas fa-book"></i> Library
+                </a>
+                <a href="announcements.html" class="sidebar-link">
+                    <i class="fas fa-bullhorn"></i> Announcements
+                </a>
+                
+                <div class="sidebar-section">CAMPUS</div>
+                <a href="events.html" class="sidebar-link">
+                    <i class="fas fa-calendar-check"></i> Events
+                </a>
+                <a href="gallery.html" class="sidebar-link">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+                
+                <div class="sidebar-section">ACCOUNT</div>
+                <a href="index.html" class="sidebar-link" onclick="Auth.logout(); return false;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="welcomeMessage">Welcome, Student</h2>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="user-profile" id="userProfileArea">
+                        <img src="https://via.placeholder.com/40" alt="User" id="dashboardAvatar">
+                        <div>
+                            <span id="dashboardUserName">John Student</span>
+                            <small id="dashboardUserRole">Student</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <!-- Role-based dashboards -->
+                <div id="adminDashboard" data-role="admin" style="display:none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-user-graduate"></i></div>
+                            <div class="stat-info">
+                                <h3 id="statTotalStudents">52,438</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <div class="stat-info">
+                                <h3 id="statTotalLecturers">2,156</h3>
+                                <p>Faculty Members</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fas fa-book-open"></i></div>
+                            <div class="stat-info">
+                                <h3 id="statTotalCourses">156</h3>
+                                <p>Active Programs</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-info">
+                                <h3>$12.4M</h3>
+                                <p>Research Funding</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="chart-card">
+                            <h3>Enrollment Trends</h3>
+                            <div class="chart-container">
+                                <canvas id="adminEnrollmentChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Faculty Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="adminFacultyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="studentDashboard" data-role="student">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-book"></i></div>
+                            <div class="stat-info">
+                                <h3>6</h3>
+                                <p>Enrolled Courses</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="stat-info">
+                                <h3>3.75</h3>
+                                <p>Current GPA</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-info">
+                                <h3>92%</h3>
+                                <p>Attendance</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>72</h3>
+                                <p>Credits Earned</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="chart-card">
+                            <h3>GPA Progress</h3>
+                            <div class="chart-container">
+                                <canvas id="studentGPAChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="activity-list">
+                            <h3>Upcoming Assignments</h3>
+                            <div id="upcomingAssignments">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-code"></i></div>
+                                    <div class="activity-content">
+                                        <h4>CS301 - Algorithm Analysis</h4>
+                                        <span class="activity-time">Due: March 20, 2024</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-calculator"></i></div>
+                                    <div class="activity-content">
+                                        <h4>MATH250 - Linear Algebra Project</h4>
+                                        <span class="activity-time">Due: March 22, 2024</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-flask"></i></div>
+                                    <div class="activity-content">
+                                        <h4>PHYS201 - Lab Report</h4>
+                                        <span class="activity-time">Due: March 25, 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="lecturerDashboard" data-role="lecturer" style="display:none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-book"></i></div>
+                            <div class="stat-info">
+                                <h3>4</h3>
+                                <p>Courses Teaching</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-user-graduate"></i></div>
+                            <div class="stat-info">
+                                <h3>186</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fas fa-clipboard-check"></i></div>
+                            <div class="stat-info">
+                                <h3>48</h3>
+                                <p>Pending Grading</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>Mon, Wed</h3>
+                                <p>Office Hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        // Initialize dashboard based on user role
+        const user = Auth.getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name}`;
+            document.getElementById('dashboardUserName').textContent = user.name;
+            document.getElementById('dashboardUserRole').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+            
+            // Show role-specific dashboard
+            const dashboards = document.querySelectorAll('[data-role]');
+            dashboards.forEach(d => {
+                d.style.display = d.getAttribute('data-role') === user.role ? '' : 'none';
+            });
+            
+            // Initialize charts
+            if (typeof Chart !== 'undefined') {
+                if (user.role === 'admin') {
+                    // Enrollment chart
+                    const enrollmentCtx = document.getElementById('adminEnrollmentChart');
+                    if (enrollmentCtx) {
+                        new Chart(enrollmentCtx, {
+                            type: 'line',
+                            data: {
+                                labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                                datasets: [{
+                                    label: 'Student Enrollment',
+                                    data: [3200, 3800, 4200, 4800, 5100, 5243],
+                                    borderColor: '#00c853',
+                                    backgroundColor: 'rgba(0, 200, 83, 0.1)',
+                                    tension: 0.4,
+                                    fill: true
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false }
+                        });
+                    }
+                    
+                    // Faculty chart
+                    const facultyCtx = document.getElementById('adminFacultyChart');
+                    if (facultyCtx) {
+                        new Chart(facultyCtx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Engineering', 'Business', 'Sciences', 'Arts', 'Medicine'],
+                                datasets: [{
+                                    data: [35, 25, 20, 12, 8],
+                                    backgroundColor: ['#1a237e', '#00c853', '#283593', '#69f0ae', '#0d1642']
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false }
+                        });
+                    }
+                } else if (user.role === 'student') {
+                    const gpaCtx = document.getElementById('studentGPAChart');
+                    if (gpaCtx) {
+                        new Chart(gpaCtx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6'],
+                                datasets: [{
+                                    label: 'GPA',
+                                    data: [3.2, 3.5, 3.4, 3.6, 3.7, 3.75],
+                                    backgroundColor: '#00c853'
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false }
+                        });
+                    }
+                }
+            }
+        }
+        
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.getElementById('mainContent').classList.toggle('expanded');
+        });
+    </script>
+</body>
+</html>

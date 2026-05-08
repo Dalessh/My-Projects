@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Campus Events</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Stay engaged with our vibrant campus community</p>
+        </div>
+    </section>
+
+    <section class="events-section section-padding">
+        <div class="container">
+            <!-- Event Categories -->
+            <div class="event-categories" data-aos="fade-up">
+                <button class="category-btn active" data-category="all">All Events</button>
+                <button class="category-btn" data-category="academic">Academic</button>
+                <button class="category-btn" data-category="cultural">Cultural</button>
+                <button class="category-btn" data-category="sports">Sports</button>
+                <button class="category-btn" data-category="workshop">Workshops</button>
+            </div>
+            
+            <!-- Upcoming Events -->
+            <div class="events-grid mt-4" id="eventsGrid" data-aos="fade-up">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@globaltech.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // Events data
+        const eventsData = [
+            {
+                id: 1,
+                title: 'International Tech Summit 2024',
+                category: 'academic',
+                date: 'March 25, 2024',
+                time: '9:00 AM - 5:00 PM',
+                location: 'Main Auditorium',
+                description: 'Join industry leaders and academics for a day of innovation and technology discussions.',
+                image: 'https://via.placeholder.com/400x250/1a237e/ffffff?text=Tech+Summit',
+                color: '#1a237e'
+            },
+            {
+                id: 2,
+                title: 'Spring Cultural Festival',
+                category: 'cultural',
+                date: 'April 5, 2024',
+                time: '11:00 AM - 8:00 PM',
+                location: 'Campus Green',
+                description: 'Celebrate diversity with music, dance, food, and art from around the world.',
+                image: 'https://via.placeholder.com/400x250/00c853/ffffff?text=Cultural+Fest',
+                color: '#00c853'
+            },
+            {
+                id: 3,
+                title: 'Inter-University Sports Championship',
+                category: 'sports',
+                date: 'April 12-14, 2024',
+                time: 'All Day',
+                location: 'Sports Complex',
+                description: 'Annual sports competition featuring basketball, soccer, swimming, and track events.',
+                image: 'https://via.placeholder.com/400x250/e53935/ffffff?text=Sports+Champ',
+                color: '#e53935'
+            },
+            {
+                id: 4,
+                title: 'AI & Machine Learning Workshop',
+                category: 'workshop',
+                date: 'April 20, 2024',
+                time: '10:00 AM - 4:00 PM',
+                location: 'Innovation Lab',
+                description: 'Hands-on workshop on artificial intelligence and machine learning fundamentals.',
+                image: 'https://via.placeholder.com/400x250/6a1b9a/ffffff?text=AI+Workshop',
+                color: '#6a1b9a'
+            },
+            {
+                id: 5,
+                title: 'Career Fair 2024',
+                category: 'academic',
+                date: 'May 1, 2024',
+                time: '10:00 AM - 3:00 PM',
+                location: 'Student Center',
+                description: 'Connect with top employers from tech, finance, healthcare, and more.',
+                image: 'https://via.placeholder.com/400x250/ff6d00/ffffff?text=Career+Fair',
+                color: '#ff6d00'
+            },
+            {
+                id: 6,
+                title: 'Photography Exhibition',
+                category: 'cultural',
+                date: 'May 10, 2024',
+                time: '9:00 AM - 6:00 PM',
+                location: 'Art Gallery',
+                description: 'Student and faculty photography exhibition showcasing creative talent.',
+                image: 'https://via.placeholder.com/400x250/009688/ffffff?text=Photo+Exhibit',
+                color: '#009688'
+            }
+        ];
+        
+        function renderEvents(category = 'all') {
+            const grid = document.getElementById('eventsGrid');
+            if (!grid) return;
+            
+            let events = eventsData;
+            if (category !== 'all') {
+                events = eventsData.filter(e => e.category === category);
+            }
+            
+            grid.innerHTML = events.map(event => `
+                <div class="event-card glass-card">
+                    <div class="event-image" style="background: ${event.color};">
+                        <img src="${event.image}" alt="${event.title}">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-category category-${event.category}">${event.category}</span>
+                        <h3>${event.title}</h3>
+                        <p class="event-description">${event.description}</p>
+                        <div class="event-details">
+                            <span><i class="fas fa-calendar"></i> ${event.date}</span>
+                            <span><i class="fas fa-clock"></i> ${event.time}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="registerEvent('${event.title}')">
+                            <i class="fas fa-ticket-alt"></i> Register Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function registerEvent(eventTitle) {
+            showNotification(`Successfully registered for: ${eventTitle}`, 'success');
+        }
+        
+        // Category filter
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderEvents(this.getAttribute('data-category'));
+            });
+        });
+        
+        renderEvents();
+    </script>
+    
+    <style>
+        .event-categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .category-btn {
+            padding: 0.6rem 1.8rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .event-card {
+            overflow: hidden;
+            padding: 0;
+        }
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .event-content {
+            padding: 1.5rem;
+        }
+        .event-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .category-academic { background: rgba(26, 35, 126, 0.2); color: #1a237e; }
+        .category-cultural { background: rgba(0, 200, 83, 0.2); color: #009624; }
+        .category-sports { background: rgba(229, 57, 53, 0.2); color: #c62828; }
+        .category-workshop { background: rgba(106, 27, 154, 0.2); color: #4a148c; }
+        .event-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .event-details i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+        @media (max-width: 768px) {
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

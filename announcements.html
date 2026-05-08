@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="announcements.html" class="nav-link active">Announcements</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Announcements</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Stay updated with the latest news and announcements</p>
+        </div>
+    </section>
+
+    <section class="announcements-section section-padding">
+        <div class="container">
+            <div class="announcements-list" id="announcementsList" data-aos="fade-up">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        const announcements = [
+            {
+                id: 1,
+                title: 'Research Grant Awarded',
+                content: 'GlobalTech University has been awarded a $50M research grant for artificial intelligence and renewable energy research. This funding will support groundbreaking projects over the next five years.',
+                date: 'March 15, 2024',
+                category: 'Research',
+                icon: 'fa-flask',
+                color: '#1a237e'
+            },
+            {
+                id: 2,
+                title: 'New Computer Science Building Opens',
+                content: 'We are proud to announce the opening of our state-of-the-art Computer Science building featuring advanced labs, collaborative spaces, and innovation hubs for students and faculty.',
+                date: 'March 10, 2024',
+                category: 'Campus',
+                icon: 'fa-building',
+                color: '#00c853'
+            },
+            {
+                id: 3,
+                title: 'International Student Exchange Program',
+                content: 'Applications are now open for the 2024 International Student Exchange Program. Students can study at partner universities in 30+ countries for a semester.',
+                date: 'March 5, 2024',
+                category: 'Students',
+                icon: 'fa-globe',
+                color: '#ff6d00'
+            },
+            {
+                id: 4,
+                title: 'Examination Schedule Released',
+                content: 'The final examination schedule for Spring 2024 semester has been released. Students can view their exam timetable on the student portal.',
+                date: 'March 1, 2024',
+                category: 'Academic',
+                icon: 'fa-calendar-alt',
+                color: '#6a1b9a'
+            },
+            {
+                id: 5,
+                title: 'Career Fair 2024',
+                content: 'Mark your calendars! The annual Career Fair will be held on May 1, 2024. Over 200 companies will be recruiting for internships and full-time positions.',
+                date: 'February 25, 2024',
+                category: 'Events',
+                icon: 'fa-briefcase',
+                color: '#e53935'
+            }
+        ];
+        
+        function renderAnnouncements() {
+            const container = document.getElementById('announcementsList');
+            if (!container) return;
+            
+            container.innerHTML = announcements.map((ann, index) => `
+                <div class="announcement-card glass-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <div class="announcement-icon" style="background: ${ann.color};">
+                        <i class="fas ${ann.icon}"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <div class="announcement-header">
+                            <h3>${ann.title}</h3>
+                            <span class="announcement-category" style="color: ${ann.color};">${ann.category}</span>
+                        </div>
+                        <p class="announcement-text">${ann.content}</p>
+                        <div class="announcement-footer">
+                            <span class="announcement-date">
+                                <i class="fas fa-clock"></i> ${ann.date}
+                            </span>
+                            <button class="btn btn-sm btn-outline">Read More</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        renderAnnouncements();
+    </script>
+    
+    <style>
+        .announcements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .announcement-card {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+        .announcement-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .announcement-header h3 {
+            color: var(--primary-color);
+        }
+        .announcement-category {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .announcement-text {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .announcement-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--bg-tertiary);
+        }
+        .announcement-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .announcement-card {
+                flex-direction: column;
+            }
+            .announcement-icon {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</body>
+</html>

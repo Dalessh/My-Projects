@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - GlobalTech University</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body data-theme="light">
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GlobalTech University</div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>GlobalTech</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">More <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="library.html">Library</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">University Library</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Access millions of resources for your academic journey</p>
+        </div>
+    </section>
+
+    <section class="library-section section-padding">
+        <div class="container">
+            <!-- Library Stats -->
+            <div class="library-stats" data-aos="fade-up">
+                <div class="lib-stat-card glass-card">
+                    <i class="fas fa-book"></i>
+                    <h3>1,000,000+</h3>
+                    <p>Books & Journals</p>
+                </div>
+                <div class="lib-stat-card glass-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>50,000+</h3>
+                    <p>E-Resources</p>
+                </div>
+                <div class="lib-stat-card glass-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7</h3>
+                    <p>Online Access</p>
+                </div>
+                <div class="lib-stat-card glass-card">
+                    <i class="fas fa-users"></i>
+                    <h3>2,000+</h3>
+                    <p>Study Spaces</p>
+                </div>
+            </div>
+            
+            <!-- Book Search -->
+            <div class="book-search mt-4" data-aos="fade-up">
+                <div class="search-bar-large">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="bookSearch" class="form-control" placeholder="Search books by title, author, or subject...">
+                </div>
+            </div>
+            
+            <!-- Books Grid -->
+            <div class="books-grid mt-4" id="booksGrid" data-aos="fade-up">
+                <!-- Populated by JavaScript -->
+            </div>
+            
+            <!-- Borrowing Section -->
+            <div class="borrow-section mt-4" data-aos="fade-up">
+                <div class="glass-card">
+                    <h3><i class="fas fa-hand-holding"></i> Borrow a Book</h3>
+                    <p>Search for a book and click "Borrow" to check availability.</p>
+                    <form id="borrowForm" class="form-inline">
+                        <input type="text" class="form-control" placeholder="Enter Book ID" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-book"></i> Borrow
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-graduation-cap"></i> GlobalTech University</h3>
+                    <p>Empowering minds, shaping futures.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GlobalTech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // Books data
+        const libraryBooks = [
+            { id: 'BK001', title: 'Introduction to Algorithms', author: 'Thomas Cormen', subject: 'Computer Science', year: 2022, available: true },
+            { id: 'BK002', title: 'Principles of Economics', author: 'N. Gregory Mankiw', subject: 'Economics', year: 2021, available: true },
+            { id: 'BK003', title: 'Linear Algebra Done Right', author: 'Sheldon Axler', subject: 'Mathematics', year: 2023, available: false },
+            { id: 'BK004', title: 'Machine Learning Yearning', author: 'Andrew Ng', subject: 'Data Science', year: 2023, available: true },
+            { id: 'BK005', title: 'The Art of Computer Programming', author: 'Donald Knuth', subject: 'Computer Science', year: 2020, available: true },
+            { id: 'BK006', title: 'Physics for Scientists', author: 'Raymond Serway', subject: 'Physics', year: 2022, available: false },
+            { id: 'BK007', title: 'Organic Chemistry', author: 'Paula Bruice', subject: 'Chemistry', year: 2021, available: true },
+            { id: 'BK008', title: 'Design Patterns', author: 'Gang of Four', subject: 'Software Engineering', year: 2019, available: true }
+        ];
+        
+        function renderBooks(search = '') {
+            const grid = document.getElementById('booksGrid');
+            if (!grid) return;
+            
+            let books = libraryBooks;
+            if (search) {
+                books = libraryBooks.filter(b => 
+                    b.title.toLowerCase().includes(search) ||
+                    b.author.toLowerCase().includes(search) ||
+                    b.subject.toLowerCase().includes(search)
+                );
+            }
+            
+            grid.innerHTML = books.map(book => `
+                <div class="book-card glass-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>${book.title}</h4>
+                        <p class="book-author">by ${book.author}</p>
+                        <span class="book-subject">${book.subject}</span>
+                        <p class="book-year">Published: ${book.year}</p>
+                        <span class="book-status status-${book.available ? 'available' : 'unavailable'}">
+                            ${book.available ? 'Available' : 'Checked Out'}
+                        </span>
+                        <button class="btn btn-sm ${book.available ? 'btn-primary' : 'btn-outline'}" 
+                                ${!book.available ? 'disabled' : ''}
+                                onclick="borrowBook('${book.id}', '${book.title}')">
+                            <i class="fas fa-bookmark"></i> ${book.available ? 'Borrow' : 'Unavailable'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function borrowBook(id, title) {
+            showNotification(`Book "${title}" (${id}) borrowed successfully! Due in 14 days.`, 'success');
+        }
+        
+        document.getElementById('bookSearch').addEventListener('input', function(e) {
+            renderBooks(e.target.value.toLowerCase());
+        });
+        
+        document.getElementById('borrowForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const bookId = this.querySelector('input').value.trim().toUpperCase();
+            const book = libraryBooks.find(b => b.id === bookId);
+            
+            if (book && book.available) {
+                showNotification(`Book "${book.title}" borrowed successfully!`, 'success');
+            } else if (book) {
+                showNotification('This book is currently unavailable.', 'warning');
+            } else {
+                showNotification('Book not found. Please check the ID.', 'error');
+            }
+            this.reset();
+        });
+        
+        renderBooks();
+    </script>
+    
+    <style>
+        .library-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .lib-stat-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .lib-stat-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .book-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+        .book-cover {
+            width: 80px;
+            height: 110px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .book-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .book-author {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        .book-subject {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            margin-bottom: 0.3rem;
+        }
+        .book-year {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+        .book-status {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        .status-available { color: var(--secondary-color); }
+        .status-unavailable { color: var(--emergency-color); }
+        .borrow-section .glass-card {
+            padding: 2rem;
+            text-align: center;
+        }
+        .form-inline {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        @media (max-width: 768px) {
+            .book-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .form-inline {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+</html>
